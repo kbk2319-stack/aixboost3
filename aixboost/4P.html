@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <style>
+  body {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  body.page-show {
+    opacity: 1;
+    transform: translateX(0);
+  }
+</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>보내기 - 말만해요</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --blue:#2563eb;
+      --blueSoft:#dbeafe;
+      --card:#ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --kakao:#f6c11a;
+      --kakaoText:#111111;
+      --instaBorder:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    /* 상단 브랜드 */
+    .topbar{display:flex;align-items:center;gap:10px;padding:22px 30px;}
+    .logoMark{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;background:#fff;}
+    .brand{font-weight:800;color:var(--blue);font-size:22px;letter-spacing:-0.2px;}
+
+    /* 스텝퍼 */
+    .stepperWrap{display:flex;justify-content:center;padding:6px 20px 0;}
+    .stepper{display:flex;align-items:center;gap:18px;margin-top:6px;}
+    .step{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:92px;}
+    .stepIcon{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#f3f4f6;border:1px solid var(--line);color:#6b7280;}
+    .stepIcon svg{width:24px;height:24px;fill:currentColor}
+    .stepLabel{font-size:14px;color:#6b7280;}
+    .step.active .stepIcon{background:var(--blueSoft);border-color:#bfdbfe;color:var(--blue);}
+    .step.active .stepLabel{color:var(--blue);font-weight:700;}
+    .arrow{color:#9ca3af;font-size:22px;margin-top:-10px;user-select:none;}
+
+    /* 카드 */
+    .cardWrap{display:flex;justify-content:center;padding:34px 20px 24px;}
+    .card{
+      width:min(980px, 94vw);
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      padding:42px 28px 18px;
+      text-align:center;
+    }
+    .card h1{
+      margin:0;
+      font-size:28px;
+      font-weight:900;
+      letter-spacing:-0.4px;
+    }
+    .card p{
+      margin:12px 0 0;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    .btnRow{
+      display:flex;
+      gap:26px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin:34px 0 14px;
+    }
+
+    .snsBtn{
+      width:220px;
+      height:70px;
+      border-radius:10px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      user-select:none;
+    }
+    .snsBtn:focus{outline:3px solid rgba(37,99,235,.25);outline-offset:3px;}
+
+    .kakao{
+      background:var(--kakao);
+      border-color:var(--kakao);
+      color:var(--kakaoText);
+    }
+
+    .insta{
+      border-color:var(--instaBorder);
+      color:#111827;
+      background:#ffffff;
+    }
+
+    .icon{
+      width:18px;height:18px;display:inline-block;
+    }
+
+    /* 하단 네비 */
+    .navRow{
+      margin-top:26px;
+      padding-top:16px;
+      border-top:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      color:var(--blue);
+      font-weight:700;
+    }
+    .navBtn{
+      background:transparent;
+      border:none;
+      color:var(--blue);
+      cursor:pointer;
+      font-size:16px;
+      padding:10px 12px;
+      border-radius:10px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .homeBtn svg{width:18px;height:18px;fill:var(--blue)}
+
+    .status{
+      margin-top:10px;
+      font-size:13px;
+      color:var(--muted);
+      min-height:18px;
+    }
+
+    @media (max-width:680px){
+      .step{min-width:72px}
+      .card{padding:34px 18px 14px}
+      .snsBtn{width:260px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 -->
+  <header class="topbar" aria-label="서비스 상단">
+    <div class="logoMark" aria-hidden="true">〰️</div>
+    <div class="brand">말만해요</div>
+  </header>
+
+  <!-- 스텝퍼 -->
+  <div class="stepperWrap">
+    <nav class="stepper" aria-label="진행 단계">
+      <div class="step">
+        <div class="stepIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+        </div>
+        <div class="stepLabel">말하기</div>
+      </div>
+
+      <div class="arrow" aria-hidden="true">→</div>
+
+      <div class="step">
+        <div class="stepIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 6h14v2H7V6ZM3 6h2v2H3V6Zm4 10h14v2H7v-2ZM3 16h2v2H3v-2Zm4-5h14v2H7v-2ZM3 11h2v2H3v-2Z"/></svg>
+        </div>
+        <div class="stepLabel">문체 선택</div>
+      </div>
+
+      <div class="arrow" aria-hidden="true">→</div>
+
+      <div class="step">
+        <div class="stepIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 5c5.5 0 9.7 4.7 10.8 6.2.3.4.3 1 0 1.4C21.7 14.1 17.5 19 12 19S2.3 14.1 1.2 12.6c-.3-.4-.3-1 0-1.4C2.3 9.7 6.5 5 12 5Zm0 12c4 0 7.4-3.2 8.7-5-1.3-1.8-4.7-5-8.7-5S4.6 10.2 3.3 12c1.3 1.8 4.7 5 8.7 5Zm0-2.5A2.5 2.5 0 1 1 12 9a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+        </div>
+        <div class="stepLabel">미리보기</div>
+      </div>
+
+      <div class="arrow" aria-hidden="true">→</div>
+
+      <div class="step active" aria-current="step">
+        <div class="stepIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M2 12 20 3l-5 18-4-7-9-2Zm9.7 1.1 2.6 4.5 2.4-8.6-5 4.1Z"/></svg>
+        </div>
+        <div class="stepLabel">보내기</div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 카드 -->
+  <main class="cardWrap">
+    <section class="card" aria-label="SNS 공유 카드">
+      <h1>최종 승인 &amp; SNS 공유</h1>
+      <p>버튼을 누르면 선택한 SNS로 이동합니다.</p>
+
+      <div class="btnRow" aria-label="SNS 선택">
+        <button class="snsBtn kakao" id="kakaoBtn"
+          aria-label="카카오톡으로 공유: 게시글을 복사하고 카카오 관련 페이지를 엽니다">
+          <!-- 말풍선 아이콘 -->
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3C6.5 3 2 6.6 2 11c0 2.6 1.6 4.9 4 6.4L5 22l5.1-2.7c.6.1 1.3.2 1.9.2 5.5 0 10-3.6 10-8S17.5 3 12 3Z" fill="#111"/>
+          </svg>
+          카카오톡(K)
+        </button>
+
+        <button class="snsBtn insta" id="instaBtn"
+          aria-label="인스타그램으로 공유: 게시글을 복사하고 인스타그램을 엽니다">
+          <!-- 인스타 느낌 아이콘 -->
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm-5 4.5A5.5 5.5 0 1 1 6.5 14 5.5 5.5 0 0 1 12 8.5Zm0 2A3.5 3.5 0 1 0 15.5 14 3.5 3.5 0 0 0 12 10.5ZM18 7.5a1 1 0 1 1-1-1 1 1 0 0 1 1 1Z" fill="#a855f7"/>
+          </svg>
+          인스타그램(I)
+        </button>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <div class="navRow" aria-label="페이지 이동">
+        <button class="navBtn" id="prevBtn" aria-label="이전 페이지로 이동">
+          <span aria-hidden="true">◀</span> 이전(Backspace)
+        </button>
+
+        <button class="navBtn homeBtn" id="homeBtn" aria-label="처음으로 이동">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3Z"/></svg>
+          처음으로(H)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ===== 접근성: TTS + beep =====
+    function speak(msg){
+      try{
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(msg);
+        u.lang = "ko-KR";
+        window.speechSynthesis.speak(u);
+      }catch(e){}
+    }
+    function beep(freq=700, ms=120){
+      try{
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(()=>{osc.stop(); ctx.close();}, ms);
+      }catch(e){}
+    }
+
+    const statusEl = document.getElementById("status");
+
+    function getFinalPost(){
+      const edited = (localStorage.getItem("editedPost") || "").trim();
+      const generated = (localStorage.getItem("generatedPost") || "").trim();
+      const raw = (localStorage.getItem("rawTranscript") || "").trim();
+      return edited || generated || raw || "";
+    }
+
+    async function copyPost(){
+      const text = getFinalPost();
+      if(!text){
+        statusEl.textContent = "게시글이 비어 있습니다. 이전 단계로 돌아가 내용을 확인해주세요.";
+        speak("게시글이 비어 있습니다. 이전 단계로 돌아가 내용을 확인해주세요.");
+        beep(250, 180);
+        return false;
+      }
+      try{
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = "게시글이 복사되었습니다. SNS 앱에서 붙여넣기 해주세요.";
+        speak("게시글이 복사되었습니다. 붙여넣기 후 게시해주세요.");
+        beep(900, 120);
+        return true;
+      }catch(e){
+        statusEl.textContent = "복사에 실패했습니다. 브라우저 권한을 확인해주세요.";
+        speak("복사에 실패했습니다. 브라우저 권한을 확인해주세요.");
+        beep(250, 180);
+        return false;
+      }
+    }
+
+    // SNS 열기(웹 보안상 앱의 글쓰기 화면을 정확히 여는 건 제한적)
+    function openKakao(){
+      // 데모 안정성 위해 카카오 관련 웹을 열고, 사용자가 붙여넣기하도록 안내
+      window.open("https://www.kakaocorp.com/page/", "_blank");
+    }
+    function openInsta(){
+      window.open("https://www.instagram.com/", "_blank");
+    }
+
+    document.getElementById("kakaoBtn").addEventListener("click", async () => {
+      const ok = await copyPost();
+      if(오케이){
+        speak("카카오톡으로 이동합니다.");
+        beep(740,120);
+        setTimeout(openKakao, 300);
+      }
+    });
+
+    document.getElementById("instaBtn").addEventListener("click", async () => {
+      const ok = await copyPost();
+      if(오케이){
+        speak("인스타그램으로 이동합니다.");
+        beep(740,120);
+        setTimeout(openInsta, 300);
+      }
+    });
+
+    // 네비
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      speak("이전 페이지로 이동합니다.");
+      beep(600,120);
+      window.location.href = "3P.html";
+    });
+
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      speak("처음으로 이동합니다.");
+      beep(600,120);
+      window.location.href = "1P.html";
+    });
+
+    // 키보드 단축키(접근성)
+    document.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if(k === "k"){ document.getElementById("kakaoBtn").click(); }
+      else if(k === "i"){ document.getElementById("instaBtn").click(); }
+      else if(e.code === "Backspace"){ document.getElementById("prevBtn").click(); }
+      else if(k === "h"){ document.getElementById("homeBtn").click(); }
+    });
+
+    window.addEventListener("load", () => {
+      statusEl.textContent = "안내: K=카카오톡, I=인스타그램";
+      speak("보내기 단계입니다. 카카오톡 또는 인스타그램 버튼을 눌러 공유할 수 있습니다.");
+    });
+  </script>
+  <script>
+  const pages = ["1P.html", "2P.html", "3P.html", "4P.html"];
+
+  // 페이지 로드 시 애니메이션
+  window.addEventListener("load", () => {
+    document.body.classList.add("page-show");
+  });
+
+  function goPage(target) {
+    document.body.classList.remove("page-show");
+    setTimeout(() => {
+      location.href = target;
+    }, 300);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (!e.altKey) return;
+
+    const currentPage = location.pathname.split("/").pop();
+    const index = pages.indexOf(currentPage);
+
+    switch (e.key) {
+      case "1":
+        goPage("1P.html");
+        break;
+      case "2":
+        goPage("2P.html");
+        break;
+      case "3":
+        goPage("3P.html");
+        break;
+      case "4":
+        goPage("4P.html");
+        break;
+      case "ArrowRight":
+        if (index < pages.length - 1) goPage(pages[index + 1]);
+        break;
+      case "ArrowLeft":
+        if (index > 0) goPage(pages[index - 1]);
+        break;
+      case "h":
+      case "H":
+        goPage("1P.html");
+        break;
+    }
+  });
+</script>
+</body>
+</html>

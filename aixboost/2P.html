@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>문체 선택 - 말만해요</title>
+  <style>
+    body {
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #ffffff;
+      color: #111827;
+    }
+    body.page-show { opacity: 1; transform: translateX(0); }
+    :root{
+      --bg:#ffffff; --text:#111827; --muted:#6b7280; --line:#e5e7eb;
+      --blue:#2563eb; --blueSoft:#dbeafe; --card:#ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --pill:#eef2f7; --pillActive:#e7f0ff; --pillBorder:#dbe3ee; --icon:#6b7280;
+    }
+    * { box-sizing: border-box; }
+    .topbar { display: flex; align-items: center; gap: 10px; padding: 22px 30px; }
+    .logoMark { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); display: grid; place-items: center; background: #fff; }
+    .brand { font-weight: 800; color: var(--blue); font-size: 22px; letter-spacing: -0.2px; }
+    .stepperWrap { display: flex; justify-content: center; padding: 6px 20px 0; }
+    .stepper { display: flex; align-items: center; gap: 18px; margin-top: 6px; }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 92px; }
+    .stepIcon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #f3f4f6; border: 1px solid var(--line); color: #6b7280; }
+    .stepIcon svg { width: 24px; height: 24px; fill: currentColor; }
+    .stepLabel { font-size: 14px; color: #6b7280; }
+    .step.active .stepIcon { background: var(--blueSoft); border-color: #bfdbfe; color: var(--blue); }
+    .step.active .stepLabel { color: var(--blue); font-weight: 700; }
+    .arrow { color: #9ca3af; font-size: 22px; margin-top: -10px; user-select: none; }
+    .cardWrap { display: flex; justify-content: center; padding: 34px 20px 24px; }
+    .card { width: min(920px, 94vw); background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 46px 28px 30px; text-align: center; position: relative; }
+    .card h1 { margin: 0; font-size: 30px; letter-spacing: -0.4px; }
+    .card p { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+    .choices { margin-top: 34px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+    .row { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; width: 100%; }
+    .pill { border: 1px solid var(--pillBorder); background: var(--pill); border-radius: 999px; padding: 14px 18px; min-width: 220px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: #374151; cursor: pointer; user-select: none; font-size: 16px; transition: all 0.2s; }
+    .pill svg { width: 18px; height: 18px; fill: var(--icon); }
+    .pill.active { background: var(--pillActive); border-color: #b6d3ff; color: #1f3b88; font-weight: 700; }
+    .pill.active svg { fill: #1f3b88; }
+    .pill.wide { min-width: 320px; }
+    .navRow { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--blue); font-weight: 700; }
+    .navBtn { background: transparent; border: none; color: var(--blue); cursor: pointer; font-size: 16px; padding: 10px 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 10px; }
+    .homeBtn { color: var(--blue); display: inline-flex; align-items: center; gap: 8px; }
+    .homeBtn svg { width: 18px; height: 18px; fill: var(--blue); }
+    .status { margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--blue); min-height: 20px; }
+    button:focus { outline: 3px solid rgba(37,99,235,.28); outline-offset: 3px; }
+    @media (max-width:680px){ .step{min-width:72px} .card{padding:36px 18px 24px} .pill{min-width:190px} }
+  </style>
+</head>
+<body>
+
+  <header class="topbar"><div class="logoMark">〰️</div><div class="brand">말만해요</div></header>
+
+  <div class="stepperWrap">
+    <nav class="stepper">
+      <div class="step"><div class="stepIcon"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg></div><div class="stepLabel">말하기</div></div>
+      <div class="arrow">→</div>
+      <div class="step active"><div class="stepIcon"><svg viewBox="0 0 24 24"><path d="M7 6h14v2H7V6ZM3 6h2v2H3V6Zm4 10h14v2H7v-2ZM3 16h2v2H3v-2Zm4-5h14v2H7v-2ZM3 11h2v2H3v-2Z"/></svg></div><div class="stepLabel">문체 선택</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="stepIcon"><svg viewBox="0 0 24 24"><path d="M12 5c5.5 0 9.7 4.7 10.8 6.2.3.4.3 1 0 1.4C21.7 14.1 17.5 19 12 19S2.3 14.1 1.2 12.6c-.3-.4-.3-1 0-1.4C2.3 9.7 6.5 5 12 5Zm0 12c4 0 7.4-3.2 8.7-5-1.3-1.8-4.7-5-8.7-5S4.6 10.2 3.3 12c1.3 1.8 4.7 5 8.7 5Zm0-2.5A2.5 2.5 0 1 1 12 9a2.5 2.5 0 0 1 0 5.5Z"/></svg></div><div class="stepLabel">미리보기</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="stepIcon"><svg viewBox="0 0 24 24"><path d="M2 12 20 3l-5 18-4-7-9-2Zm9.7 1.1 2.6 4.5 2.4-8.6-5 4.1Z"/></svg></div><div class="stepLabel">보내기</div></div>
+    </nav>
+  </div>
+
+  <main class="cardWrap">
+    <section class="card">
+      <h1>톤을 선택해 보세요</h1>
+      <p>말투와 게시물 형식을 키보드로 선택하세요.</p>
+
+      <div class="choices">
+        <div class="row">
+          <button class="pill" id="toneFriendly"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm-4-6h2a2 2 0 0 0 4 0h2a4 4 0 0 1-8 0Zm1-4a1.2 1.2 0 1 0 0-2.4A1.2 1.2 0 0 0 9 10Zm6 0a1.2 1.2 0 1 0 0-2.4A1.2 1.2 0 0 0 15 10Z"/></svg>친근한 (1)</button>
+          <button class="pill" id="toneOfficial"><svg viewBox="0 0 24 24"><path d="M6 2h9l3 3v17H6V2Zm9 1.5V6h2.5L15 3.5ZM8 9h8v2H8V9Zm0 4h8v2H8v-2Zm0 4h6v2H8v-2Z"/></svg>공식적인 (2)</button>
+          <button class="pill" id="toneInfo"><svg viewBox="0 0 24 24"><path d="M14.1 4.4 19.6 9.9 8.7 20.8H3.2v-5.5L14.1 4.4Zm0-2.8L2 13.7V23h9.3L23 11.3 14.1 1.6Z"/></svg>정보형 (3)</button>
+        </div>
+        <div class="row">
+          <button class="pill wide" id="outText"><span style="font-weight:800; margin-right:8px;">Aa</span>텍스트 형식 (4)</button>
+          <button class="pill wide" id="outImage"><svg viewBox="0 0 24 24"><path d="M21 5v14H3V5h18Zm2-2H1v18h22V3ZM8.5 11.5 5 16h14l-4.5-6-3.5 4.5-2.5-3Z"/></svg>카드뉴스·이미지 (5)</button>
+        </div>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <div class="navRow">
+        <button class="navBtn" id="prevBtn"><span>◀</span> 이전 (Backspace)</button>
+        <button class="navBtn homeBtn" id="homeBtn"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3L12 3Z"/></svg>처음으로 (H)</button>
+        <button class="navBtn" id="nextBtn">다음 (Enter) <span>▶</span></button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const pages = ["1p.html", "2p.html", "3p.html", "4p.html"];
+    const state = {
+      tone: localStorage.getItem("tone") || "info",
+      outputType: localStorage.getItem("outputType") || "text"
+    };
+
+    const statusEl = document.getElementById("status");
+    const toneFriendly = document.getElementById("toneFriendly");
+    const toneOfficial = document.getElementById("toneOfficial");
+    const toneInfo = document.getElementById("toneInfo");
+    const outText = document.getElementById("outText");
+    const outImage = document.getElementById("outImage");
+
+    function speak(msg){
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(msg);
+      u.lang = "ko-KR";
+      window.speechSynthesis.speak(u);
+    }
+
+    function render(){
+      [toneFriendly, toneOfficial, toneInfo, outText, outImage].forEach(btn => btn.classList.remove("active"));
+      if(state.tone === "friendly") toneFriendly.classList.add("active");
+      if(state.tone === "official") toneOfficial.classList.add("active");
+      if(state.tone === "info") toneInfo.classList.add("active");
+      if(state.outputType === "text") outText.classList.add("active");
+      if(state.outputType === "image") outImage.classList.add("active");
+
+      localStorage.setItem("tone", state.tone);
+      localStorage.setItem("outputType", state.outputType);
+
+      // 하단 텍스트 한국어 변환 로직
+      const toneLabel = state.tone === "friendly" ? "친근한" : state.tone === "official" ? "공식적인" : "정보형";
+      const typeLabel = state.outputType === "text" ? "텍스트" : "카드뉴스·이미지";
+      statusEl.textContent = `현재 선택됨: ${toneLabel} / ${typeLabel}`;
+    }
+
+    function goPage(target) {
+      document.body.classList.remove("page-show");
+      setTimeout(() => { location.href = target; }, 300);
+    }
+
+    toneFriendly.onclick = () => { state.tone = "friendly"; render(); speak("친근한 말투 선택"); };
+    toneOfficial.onclick = () => { state.tone = "official"; render(); speak("공식적인 말투 선택"); };
+    toneInfo.onclick = () => { state.tone = "info"; render(); speak("정보형 말투 선택"); };
+    outText.onclick = () => { state.outputType = "text"; render(); speak("텍스트 형식 선택"); };
+    outImage.onclick = () => { state.outputType = "image"; render(); speak("카드뉴스 이미지 선택"); };
+
+    document.getElementById("prevBtn").onclick = () => goPage("1p.html");
+    document.getElementById("homeBtn").onclick = () => goPage("1p.html");
+    document.getElementById("nextBtn").onclick = () => {
+      if(!localStorage.getItem("rawTranscript")) { speak("녹음 내용이 없습니다."); return; }
+      goPage("3p.html");
+    };
+
+    // 통합 단축키 관리
+    document.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      const currentPage = location.pathname.split("/").pop().toLowerCase() || "1p.html";
+      const index = pages.indexOf(currentPage.includes("2p") ? "2p.html" : "1p.html");
+
+      // 1. Alt 조합 키 (이미지 정리 기준)
+      if (e.altKey) {
+        if (k === "1") goPage("1p.html");
+        else if (k === "2") goPage("2p.html");
+        else if (k === "3") goPage("3p.html");
+        else if (k === "4") goPage("4p.html");
+        else if (e.code === "ArrowRight") { if (index < 3) goPage(pages[index + 1]); }
+        else if (e.code === "ArrowLeft") { if (index > 0) goPage(pages[index - 1]); }
+        else if (k === "h") goPage("1p.html");
+        return;
+      }
+
+      // 2. 일반 기능 단축키 (숫자 4, 5 포함)
+      if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+        if (k === "1") toneFriendly.click();
+        else if (k === "2") toneOfficial.click();
+        else if (k === "3") toneInfo.click();
+        else if (k === "4") outText.click();  
+        else if (k === "5") outImage.click(); 
+        else if (e.code === "Enter") document.getElementById("nextBtn").click();
+        else if (e.code === "Backspace") document.getElementById("prevBtn").click();
+        else if (k === "h") document.getElementById("homeBtn").click();
+      }
+    });
+
+    window.onload = () => {
+      document.body.classList.add("page-show");
+      render();
+      speak("문체 선택 단계입니다. 숫자 1에서 5로 옵션을 선택하세요.");
+    };
+  </script>
+</body>
+</html> 

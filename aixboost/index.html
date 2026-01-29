@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>말하기 - 말만해요</title>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --blue: #2563eb;
+      --blueSoft: #dbeafe;
+      --grayBtn: #f3f4f6;
+      --danger: #ef4444;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    body.page-show { opacity: 1; transform: translateX(0); }
+
+    /* 상단 브랜드 */
+    .topbar { display: flex; align-items: center; gap: 10px; padding: 20px 30px; }
+    .logoMark { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; background: #fff; font-size: 18px; }
+    .brand { font-weight: 800; color: var(--blue); font-size: 22px; letter-spacing: -0.5px; }
+
+    /* 스텝퍼 (통일) */
+    .stepperWrap { display: flex; justify-content: center; padding: 20px 20px 0; }
+    .stepper { display: flex; align-items: center; gap: 12px; }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 80px; }
+    .stepIcon {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #f3f4f6; border: 1px solid var(--line); color: #9ca3af;
+    }
+    .stepIcon svg { width: 24px; height: 24px; fill: currentColor; }
+    .stepLabel { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .step.active .stepIcon { background: var(--blueSoft); border-color: #bfdbfe; color: var(--blue); }
+    .step.active .stepLabel { color: var(--blue); font-weight: 700; }
+    .arrow { color: #d1d5db; font-size: 18px; margin-bottom: 25px; user-select: none; }
+
+    /* 카드 */
+    .cardWrap { display: flex; justify-content: center; padding: 30px 20px 24px; }
+    .card {
+      width: min(920px, 94vw); background: var(--card); border: 1px solid var(--line);
+      border-radius: 18px; box-shadow: var(--shadow); padding: 50px 28px 30px; text-align: center;
+    }
+    .card h1 { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+    .card p { margin: 14px 0 0; color: var(--muted); font-size: 17px; font-weight: 400; }
+
+    /* 녹음 내용 박스 */
+    .transcriptBox {
+      margin: 30px 0; padding: 20px; background: #f9fafb; border-radius: 12px;
+      border: 1px dashed var(--line); min-height: 140px; max-height: 200px;
+      overflow-y: auto; text-align: left; font-size: 16px; line-height: 1.6; color: var(--text);
+    }
+    .interimText { color: var(--blue); opacity: 0.6; }
+    .placeholderText { color: #9ca3af; font-style: italic; }
+
+    /* 마이크 버튼 */
+    .micArea { display: flex; justify-content: center; margin: 20px 0 15px; }
+    .micBtn {
+      width: 140px; height: 140px; border-radius: 50%; background: var(--danger);
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25); transition: transform 0.2s;
+    }
+    .micBtn:active { transform: scale(0.95); }
+    .micBtn.recording { animation: pulse 2s infinite; outline: 6px solid rgba(239, 68, 68, 0.1); }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .micBtn svg { width: 50px; height: 50px; fill: #fff; }
+
+    .recordTimer { text-align: center; font-size: 24px; font-weight: 700; color: #1f2937; margin-bottom: 25px; font-variant-numeric: tabular-nums; }
+
+    /* 하단 안내 문구 (이미지 반영) */
+    .shortcutGuide {
+      margin-top: 15px; font-size: 15px; color: var(--muted); letter-spacing: -0.2px;
+    }
+
+    /* 버튼 스타일 (이미지 반영) */
+    .btnRow { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 25px; }
+    .btn {
+      min-width: 130px; height: 52px; padding: 0 22px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--grayBtn); cursor: pointer;
+      display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 600; transition: all 0.2s; color: #374151;
+    }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* 하단 내비게이션 */
+    .navRow { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .navBtn {
+      background: transparent; border: none; color: var(--blue); cursor: pointer;
+      font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .status { margin-top: 20px; font-size: 14px; color: var(--muted); min-height: 20px; }
+
+    @media (max-width:680px) { .step { min-width: 70px; } .card { padding: 40px 18px; } }
+  </style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="logoMark">〰️</div>
+  <div class="brand">말만해요</div>
+</header>
+
+<div class="stepperWrap">
+  <nav class="stepper">
+    <div class="step active">
+      <div class="stepIcon">
+        <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+      </div>
+      <div class="stepLabel">말하기</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <div class="stepIcon">
+        <svg viewBox="0 0 24 24"><path d="M7 6h14v2H7V6ZM3 6h2v2H3V6Zm4 10h14v2H7v-2ZM3 16h2v2H3v-2Zm4-5h14v2H7v-2ZM3 11h2v2H3v-2Z"/></svg>
+      </div>
+      <div class="stepLabel">문체 선택</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <div class="stepIcon">
+        <svg viewBox="0 0 24 24"><path d="M12 5c5.5 0 9.7 4.7 10.8 6.2.3.4.3 1 0 1.4C21.7 14.1 17.5 19 12 19S2.3 14.1 1.2 12.6c-.3-.4-.3-1 0-1.4C2.3 9.7 6.5 5 12 5Zm0 12c4 0 7.4-3.2 8.7-5-1.3-1.8-4.7-5-8.7-5S4.6 10.2 3.3 12c1.3 1.8 4.7 5 8.7 5Zm0-2.5A2.5 2.5 0 1 1 12 9a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+      </div>
+      <div class="stepLabel">미리보기</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+      <div class="stepIcon">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </div>
+      <div class="stepLabel">보내기</div>
+    </div>
+  </nav>
+</div>
+
+<main class="cardWrap">
+  <section class="card">
+    <h1>무엇을 공유하고 싶으세요?</h1>
+    <p>아래 버튼을 눌러 녹음을 시작해주세요</p>
+
+    <div class="transcriptBox" id="transcriptBox">
+      <span id="finalText"></span>
+      <span id="interimText" class="interimText"></span>
+      <div id="placeholder" class="placeholderText">이곳에 실시간 변환 내용이 표시됩니다...</div>
+    </div>
+
+    <div class="micArea">
+      <button class="micBtn" id="micBtn" aria-label="녹음 시작">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="recordTimer" id="recordTimer">00:00</div>
+
+    <div class="shortcutGuide">
+      안내: Space=시작/일시정지, F=완료, R=재녹음
+    </div>
+
+    <div class="btnRow">
+      <button id="pauseBtn" class="btn">
+        <span id="btnIconWrap" style="display:flex;align-items:center;">
+          <svg id="pauseIcon" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </span>
+        <span id="pauseText">일시정지</span>
+      </button>
+
+      <button id="finishBtn" class="btn primary">
+        <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+        녹음 완료
+      </button>
+
+      <button id="redoBtn" class="btn">
+        <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        재녹음
+      </button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="navRow">
+      <div></div> <button class="navBtn" onclick="goPage('2P.html')">다음 (Enter) <span>▶</span></button>
+    </div>
+  </section>
+</main>
+
+<script>
+  // 기능 로직 (이전과 동일하게 유지)
+  const pages = ["1P.html", "2P.html", "3P.html", "4P.html"];
+
+  function speak(msg){
+    try{
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(msg);
+      u.lang="ko-KR";
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  const timerEl = document.getElementById("recordTimer");
+  let seconds = 0, timer = null;
+  function updateTimer(){
+    const m = String(Math.floor(seconds/60)).padStart(2,"0");
+    const s = String(seconds%60).padStart(2,"0");
+    timerEl.textContent = `${m}:${s}`;
+  }
+  function startTimer(){ if(timer) return; timer = setInterval(()=>{ seconds++; updateTimer(); }, 1000); }
+  function pauseTimer(){ clearInterval(timer); timer = null; }
+  function resetTimer(){ pauseTimer(); seconds = 0; updateTimer(); }
+
+  const micBtn = document.getElementById("micBtn");
+  const pauseBtn = document.getElementById("pauseBtn");
+  const pauseText = document.getElementById("pauseText");
+  const btnIconWrap = document.getElementById("btnIconWrap");
+  const finishBtn = document.getElementById("finishBtn");
+  const redoBtn = document.getElementById("redoBtn");
+  const statusEl = document.getElementById("status");
+  const finalTextEl = document.getElementById("finalText");
+  const interimTextEl = document.getElementById("interimText");
+  const placeholderEl = document.getElementById("placeholder");
+
+  let recognition = null;
+  let isRecording = false, isPaused = false, isFinishing = false, finalTranscript = "";
+
+  window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(window.SpeechRecognition){
+    recognition = new window.SpeechRecognition();
+    recognition.lang = "ko-KR"; recognition.interimResults = true; recognition.continuous = true;
+
+    recognition.onstart = () => {
+      isRecording = true; micBtn.classList.add("recording");
+      statusEl.textContent = "녹음 중…"; placeholderEl.style.display = "none";
+      startTimer();
+    };
+    recognition.onend = () => {
+      isRecording = false; micBtn.classList.remove("recording");
+      if(!isFinishing && !isPaused) statusEl.textContent = "대기 중";
+    };
+    recognition.onresult = (e) => {
+      let interimTranscript = "";
+      for(let i=e.resultIndex; i<e.results.length; i++){
+        const transcript = e.results[i][0].transcript;
+        if(e.results[i].isFinal) finalTranscript += transcript + " ";
+        else interimTranscript += transcript;
+      }
+      finalTextEl.textContent = finalTranscript;
+      interimTextEl.textContent = interimTranscript;
+    };
+  }
+
+  function setPauseUI(paused){
+    if(paused){
+      pauseText.textContent = "재개";
+      btnIconWrap.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    }else{
+      pauseText.textContent = "일시정지";
+      btnIconWrap.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+    }
+  }
+
+  function pauseOrResume(){
+    if(!isPaused){
+      isPaused = true; recognition.stop(); pauseTimer(); setPauseUI(true);
+      statusEl.textContent = "일시정지"; speak("녹음을 일시 중지합니다");
+    }else{
+      isPaused = false; recognition.start(); startTimer(); setPauseUI(false);
+      statusEl.textContent = "녹음 중…"; speak("녹음을 다시 시작합니다");
+    }
+  }
+
+  micBtn.onclick = () => {
+    if(!isRecording && !isPaused){ recognition.start(); speak("녹음을 시작합니다"); }
+    else pauseOrResume();
+  };
+
+  pauseBtn.onclick = pauseOrResume;
+
+  finishBtn.onclick = () => {
+    isFinishing = true; pauseTimer(); statusEl.textContent = "완료 처리 중…";
+    speak("녹음이 완료되었습니다");
+    const combined = (finalTranscript + " " + (interimTextEl.textContent || "")).trim();
+    localStorage.setItem("rawTranscript", combined);
+    recognition.stop();
+    setTimeout(()=> goPage("2P.html"), 800);
+  };
+
+  redoBtn.onclick = () => {
+    isFinishing = false; isPaused = false; recognition.stop(); pauseTimer();
+    finalTranscript = ""; finalTextEl.textContent = ""; interimTextEl.textContent = "";
+    placeholderEl.style.display = "block"; resetTimer(); setPauseUI(false);
+    micBtn.classList.remove("recording"); speak("재녹음을 준비합니다");
+  };
+
+  function goPage(target){
+    document.body.classList.remove("page-show");
+    setTimeout(()=> { location.href = target; }, 300);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey) {
+      if(e.key === "1") goPage("1P.html");
+      if(e.key === "2") goPage("2P.html");
+      if(e.key === "3") goPage("3P.html");
+      if(e.key === "4") goPage("4P.html");
+      return;
+    }
+    if (e.code === "Space") { e.preventDefault(); micBtn.click(); }
+    if (e.key === "Enter") { e.preventDefault(); goPage("2P.html"); }
+    if (e.key.toLowerCase() === "f") finishBtn.click();
+    if (e.key.toLowerCase() === "r") redoBtn.click();
+  });
+
+  window.addEventListener("load", () => {
+    document.body.classList.add("page-show");
+    speak("말하기 단계입니다. 마이크 버튼을 눌러주세요.");
+  });
+</script>
+</body>
+</html>
